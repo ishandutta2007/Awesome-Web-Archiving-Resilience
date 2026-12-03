@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="320">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <linearGradient id="pillGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.9"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="320" rx="16" fill="url(#bgGrad)"/>
+
+  <!-- Subtle Grid -->
+  <g stroke="#334155" stroke-width="0.6" opacity="0.25">
+    <line x1="0" y1="64" x2="1200" y2="64"/>
+    <line x1="0" y1="128" x2="1200" y2="128"/>
+    <line x1="0" y1="192" x2="1200" y2="192"/>
+    <line x1="0" y1="256" x2="1200" y2="256"/>
+    <line x1="150" y1="0" x2="150" y2="320"/>
+    <line x1="300" y1="0" x2="300" y2="320"/>
+    <line x1="450" y1="0" x2="450" y2="320"/>
+    <line x1="600" y1="0" x2="600" y2="320"/>
+    <line x1="750" y1="0" x2="750" y2="320"/>
+    <line x1="900" y1="0" x2="900" y2="320"/>
+    <line x1="1050" y1="0" x2="1050" y2="320"/>
+  </g>
+
+  <!-- Animated Background Archive Flow Lines -->
+  <g fill="none" stroke-width="2" opacity="0.35">
+    <path d="M 40 270 Q 300 220 600 270 T 1160 250" stroke="#38bdf8">
+      <animate attributeName="stroke-dasharray" values="0,1200;1200,0" dur="8s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 40 50 Q 350 90 650 45 T 1160 65" stroke="#c084fc">
+      <animate attributeName="stroke-dasharray" values="0,1200;1200,0" dur="10s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Animated Floating Data Nodes (kept in background perimeter) -->
+  <g opacity="0.55">
+    <circle cx="110" cy="70" r="5" fill="#38bdf8" filter="url(#glow)">
+      <animate attributeName="cy" values="70;58;70" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1090" cy="80" r="6" fill="#818cf8" filter="url(#glow)">
+      <animate attributeName="cy" values="80;95;80" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="140" cy="255" r="4" fill="#c084fc" filter="url(#glow)">
+      <animate attributeName="cx" values="140;160;140" dur="6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1060" cy="245" r="5" fill="#38bdf8" filter="url(#glow)">
+      <animate attributeName="cx" values="1060;1040;1060" dur="5.5s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Animated Status Pills (bottom & top edges, away from center text) -->
+  <g font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600">
+    <g transform="translate(80, 255)">
+      <rect width="125" height="28" rx="14" fill="url(#pillGrad)" stroke="#38bdf8" stroke-width="1" opacity="0.9"/>
+      <text x="62" y="18" fill="#e2e8f0" text-anchor="middle">WARC / WACZ</text>
+      <animateTransform attributeName="transform" type="translate" values="80,255; 80,249; 80,255" dur="4.5s" repeatCount="indefinite"/>
+    </g>
+    <g transform="translate(990, 255)">
+      <rect width="135" height="28" rx="14" fill="url(#pillGrad)" stroke="#c084fc" stroke-width="1" opacity="0.9"/>
+      <text x="67" y="18" fill="#e2e8f0" text-anchor="middle">High-Fidelity Replay</text>
+      <animateTransform attributeName="transform" type="translate" values="990,255; 990,249; 990,255" dur="5s" repeatCount="indefinite"/>
+    </g>
+  </g>
+
+  <!-- Foreground Title & Subtitle Backdrop (ensures 100% legibility) -->
+  <rect x="140" y="75" width="920" height="155" rx="16" fill="#0f172a" fill-opacity="0.82" stroke="url(#accentGrad)" stroke-width="1.5"/>
+
+  <!-- Foreground Title & Subtitle -->
+  <text x="600" y="138" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="40" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">
+    Awesome Web Archiving &amp; Resilience
+  </text>
+  <text x="600" y="180" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#cbd5e1" text-anchor="middle">
+    Curated SaaS Platforms &amp; Open-Source Tools for Web Preservation, Compliance &amp; Replay
+  </text>
+  <rect x="460" y="200" width="280" height="3" rx="1.5" fill="url(#accentGrad)"/>
+</svg>
